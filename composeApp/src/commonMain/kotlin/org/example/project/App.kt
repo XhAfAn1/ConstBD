@@ -29,8 +29,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.FloatingActionButton
 import screens.mainscreen
 import screens.searchscreen
+import services.data_insert
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -40,7 +42,20 @@ fun App() {
     var selectedTab by remember { mutableStateOf(0) }
     val tabs = listOf("ConstBD", "Search")
 
-    Scaffold(topBar = {
+    Scaffold(
+
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = {
+                    data_insert().add_to_firebase()
+                },
+                containerColor = Color(0xFF36ff7d),
+                content = {
+                    Icon(Icons.Filled.Add, contentDescription = "Add")
+                }
+            )
+        },
+        topBar = {
         TopAppBar(
 
             title = {
